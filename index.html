@@ -843,6 +843,7 @@
       left: 12px;
       background: var(--yellow);
       border: var(--border-sm);
+      box-shadow: 3px 3px 0 var(--black);
       font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 800;
@@ -850,15 +851,32 @@
       z-index: 2;
     }
     .proj-preview {
-      height: 195px;
+      height: 230px;
       border-bottom: var(--border);
       background: var(--white);
-      padding: 18px 20px;
+      padding: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       position: relative;
       overflow: hidden;
+    }
+    .proj-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .proj-preview img.contain {
+      object-fit: contain;
+      object-position: center;
+      background: #FFFFFF;
+      padding: 6px;
+    }
+    .project-card:hover .proj-preview img {
+      transform: scale(1.03);
     }
     .proj-preview-badge {
       font-family: var(--font-mono);
@@ -1488,9 +1506,8 @@
           <!-- 01 Gaamie -->
           <article class="project-card">
             <span class="proj-num">01</span>
-            <div class="proj-preview bg-yellow-dots">
-              <div class="proj-preview-badge">D2C Unit Economics · Dec 2026</div>
-              <div class="proj-preview-metric">6-Tab Excel Model &amp; Exec Memo</div>
+            <div class="proj-preview">
+              <img src="assets/projects/01-gaamie.png" alt="Gaamie D2C Unit Economics Executive Case Study" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Gaamie D2C Unit Economics</h3>
@@ -1515,9 +1532,8 @@
           <!-- 02 Daily Saver -->
           <article class="project-card">
             <span class="proj-num">02</span>
-            <div class="proj-preview bg-orange-dots">
-              <div class="proj-preview-badge">Growth Analytics &amp; Event QA · Dec 2026</div>
-              <div class="proj-preview-metric">8 Mixpanel Events · 12/12 QA Checks</div>
+            <div class="proj-preview">
+              <img src="assets/projects/02-daily-saver.jpg" alt="Daily Saver Virtual Vault App Screenshot" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Daily Saver — Habit &amp; A/B Lab</h3>
@@ -1543,9 +1559,8 @@
           <!-- 03 Pharmacy Analytics v2 -->
           <article class="project-card">
             <span class="proj-num">03</span>
-            <div class="proj-preview bg-cream-grid">
-              <div class="proj-preview-badge">Cloud Warehouse &amp; BI · Dec 2026</div>
-              <div class="proj-preview-metric">Snowflake → Power BI → Streamlit</div>
+            <div class="proj-preview">
+              <img src="assets/projects/03-pharmacy.jpg" alt="Pharmacy Order Fulfilment & Inventory Analytics Streamlit Dashboard" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Pharmacy Analytics v2</h3>
@@ -1571,9 +1586,8 @@
           <!-- 04 E-Commerce A/B Testing -->
           <article class="project-card">
             <span class="proj-num">04</span>
-            <div class="proj-preview bg-purple-grid" style="color:#FFF;">
-              <div class="proj-preview-badge" style="color:#FAF7F0;">Product Analytics · 290K Sessions</div>
-              <div class="proj-preview-metric">12.04% vs 11.88% (p = 0.906)</div>
+            <div class="proj-preview">
+              <img class="contain" src="assets/projects/04-ecommerce-ab.jpg" alt="E-Commerce A/B Test Results Tableau Dashboard" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">E-Commerce A/B Testing &amp; CRO</h3>
@@ -1599,9 +1613,8 @@
           <!-- 05 BNPL Credit Risk -->
           <article class="project-card">
             <span class="proj-num">05</span>
-            <div class="proj-preview bg-cream-dots">
-              <div class="proj-preview-badge">Fintech Risk &amp; BA · Oct 2026</div>
-              <div class="proj-preview-metric">88% Default Recall · Tiered Rules</div>
+            <div class="proj-preview">
+              <img class="contain" src="assets/projects/05-bnpl-risk.jpg" alt="BNPL Credit Risk Power BI Dashboard" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">BNPL Credit Risk &amp; Conversion</h3>
@@ -1626,9 +1639,8 @@
           <!-- 06 SocialConnect QA -->
           <article class="project-card">
             <span class="proj-num">06</span>
-            <div class="proj-preview bg-yellow-dots">
-              <div class="proj-preview-badge">Full-Stack &amp; Software QA · Oct 2026</div>
-              <div class="proj-preview-metric">25 Test Cases · 7/7 Regression</div>
+            <div class="proj-preview">
+              <img src="assets/projects/06-socialconnect.jpg" alt="SocialConnect Full-Stack App Screenshot" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">SocialConnect — SQA &amp; API Testing</h3>
@@ -1653,9 +1665,21 @@
           <!-- 07 People Data Reliability & LLM -->
           <article class="project-card">
             <span class="proj-num">07</span>
-            <div class="proj-preview bg-cream-grid">
-              <div class="proj-preview-badge">Data Engineering &amp; LLM Eval · Sep 2026</div>
-              <div class="proj-preview-metric">Postgres · dbt · Airflow · Docker</div>
+            <div class="proj-preview bg-cream-grid" style="padding:18px;justify-content:center;align-items:center;">
+              <svg viewBox="0 0 420 170" width="100%" aria-label="People Data Reliability & LLM Pipeline Architecture">
+                <rect x="10" y="55" width="84" height="52" fill="#FFD400" stroke="#0A0A0A" stroke-width="3" />
+                <text x="52" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800">POSTGRES</text>
+                <line x1="94" y1="81" x2="116" y2="81" stroke="#0A0A0A" stroke-width="3" />
+                <rect x="116" y="55" width="76" height="52" fill="#FF9F1C" stroke="#0A0A0A" stroke-width="3" />
+                <text x="154" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800">dbt MART</text>
+                <line x1="192" y1="81" x2="214" y2="81" stroke="#0A0A0A" stroke-width="3" />
+                <rect x="214" y="55" width="86" height="52" fill="#C8F726" stroke="#0A0A0A" stroke-width="3" />
+                <text x="257" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800">AIRFLOW</text>
+                <line x1="300" y1="81" x2="322" y2="81" stroke="#0A0A0A" stroke-width="3" />
+                <rect x="322" y="55" width="88" height="52" fill="#9366FF" stroke="#0A0A0A" stroke-width="3" />
+                <text x="366" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#FFF">LLM EVAL</text>
+                <text x="210" y="142" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#333">DOCKERIZED DAG · SCHEMA TESTS · PII GUARDRAILS</text>
+              </svg>
             </div>
             <div class="proj-body">
               <h3 class="proj-title">People Data &amp; LLM Automation</h3>
@@ -1680,9 +1704,8 @@
           <!-- 08 Customer Retention -->
           <article class="project-card">
             <span class="proj-num">08</span>
-            <div class="proj-preview bg-orange-dots">
-              <div class="proj-preview-badge">Churn &amp; Retention · Aug 2026</div>
-              <div class="proj-preview-metric">7,000+ Subscribers · ~$21.7K MRR</div>
+            <div class="proj-preview">
+              <img class="contain" src="assets/projects/08-retention.jpg" alt="Customer Retention Analytics Power BI Dashboard" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Customer Retention Analytics</h3>
@@ -1707,9 +1730,8 @@
           <!-- 09 Recruit CRM CS Simulation -->
           <article class="project-card">
             <span class="proj-num">09</span>
-            <div class="proj-preview bg-cream-dots">
-              <div class="proj-preview-badge">Customer Success &amp; Ops · Dec 2026</div>
-              <div class="proj-preview-metric">Support Dashboard &amp; Playbooks</div>
+            <div class="proj-preview">
+              <img src="assets/projects/09-recruit-crm.jpg" alt="Recruit CRM Live Pilot Helpdesk Dashboard" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Recruit CRM CS Simulation</h3>
@@ -1731,9 +1753,8 @@
           <!-- 10 Founder's Office Sprint -->
           <article class="project-card">
             <span class="proj-num">10</span>
-            <div class="proj-preview bg-yellow-dots">
-              <div class="proj-preview-badge">Strategy &amp; Operating Support · Dec 2026</div>
-              <div class="proj-preview-metric">6-Competitor Matrix · TAM/SAM/SOM</div>
+            <div class="proj-preview">
+              <img class="contain" src="assets/projects/10-founders-office.png" alt="Founder's Office Competitor Positioning Map" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Founder's Office 2-Week Sprint</h3>
@@ -1755,9 +1776,8 @@
           <!-- 11 Multimodal AI Eval -->
           <article class="project-card">
             <span class="proj-num">11</span>
-            <div class="proj-preview bg-purple-grid" style="color:#FFF;">
-              <div class="proj-preview-badge" style="color:#FAF7F0;">AI Output QA · Nov 2026</div>
-              <div class="proj-preview-metric">Image · Video · Voice Rubrics</div>
+            <div class="proj-preview">
+              <img src="assets/projects/11-multimodal-ai.jpg" alt="Multimodal AI Output Evaluation Sample Asset" style="object-position:center;" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Multimodal AI Output Evaluation</h3>
@@ -1779,9 +1799,8 @@
           <!-- 12 Sri Mandir Consumer Insights -->
           <article class="project-card">
             <span class="proj-num">12</span>
-            <div class="proj-preview bg-cream-grid">
-              <div class="proj-preview-badge">Qualitative Research · Nov 2026</div>
-              <div class="proj-preview-metric">Source-Linked Review Codebook</div>
+            <div class="proj-preview">
+              <img class="contain" src="assets/projects/12-sri-mandir.jpg" alt="Sri Mandir Coded Theme Counts Chart" loading="lazy" />
             </div>
             <div class="proj-body">
               <h3 class="proj-title">Sri Mandir Consumer Insights</h3>
